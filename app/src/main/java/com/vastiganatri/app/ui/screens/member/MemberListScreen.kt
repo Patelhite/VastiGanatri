@@ -56,7 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.vastiganatri.app.R
-import com.vastiganatri.app.data.entity.MemberEntity
+import com.vastiganatri.app.data.local.entity.MemberEntity
 
 private val MaleColor = Color(0xFF1976D2)
 private val FemaleColor = Color(0xFFE91E63)
@@ -281,7 +281,7 @@ private fun MemberCard(
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = member.relationWithHead.ifEmpty { "-" },
+                            text = member.relationship.ifEmpty { "-" },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -322,7 +322,7 @@ private fun MemberCard(
                 )
                 MemberInfoItem(
                     label = stringResource(R.string.caste),
-                    value = member.caste.ifEmpty { "-" }
+                    value = member.category.ifEmpty { "-" }
                 )
             }
         }

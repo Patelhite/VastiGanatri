@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -52,8 +51,8 @@ fun MemberFormScreen(
     val name by viewModel.name.collectAsState()
     val gender by viewModel.gender.collectAsState()
     val age by viewModel.age.collectAsState()
-    val caste by viewModel.caste.collectAsState()
-    val relationWithHead by viewModel.relationWithHead.collectAsState()
+    val category by viewModel.category.collectAsState()
+    val relationship by viewModel.relationship.collectAsState()
 
     LaunchedEffect(memberId) {
         if (isEditing) {
@@ -115,21 +114,21 @@ fun MemberFormScreen(
                 value = age,
                 onValueChange = { viewModel.age.value = it },
                 label = stringResource(R.string.age),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                keyboardType = KeyboardType.Number
             )
 
             AppDropdownField(
                 label = stringResource(R.string.caste),
                 options = Constants.CASTE_OPTIONS,
-                selectedOption = caste,
-                onOptionSelected = { viewModel.caste.value = it }
+                selectedOption = category,
+                onOptionSelected = { viewModel.category.value = it }
             )
 
             AppDropdownField(
                 label = stringResource(R.string.relation_with_head),
                 options = Constants.RELATIONSHIP_OPTIONS,
-                selectedOption = relationWithHead,
-                onOptionSelected = { viewModel.relationWithHead.value = it }
+                selectedOption = relationship,
+                onOptionSelected = { viewModel.relationship.value = it }
             )
 
             Spacer(modifier = Modifier.height(16.dp))

@@ -2,7 +2,7 @@ package com.vastiganatri.app.ui.screens.member
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.vastiganatri.app.data.entity.MemberEntity
+import com.vastiganatri.app.data.local.entity.MemberEntity
 import com.vastiganatri.app.data.repository.MemberRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,8 +23,8 @@ class MemberViewModel @Inject constructor(
     val name = MutableStateFlow("")
     val gender = MutableStateFlow("")
     val age = MutableStateFlow("")
-    val caste = MutableStateFlow("")
-    val relationWithHead = MutableStateFlow("")
+    val category = MutableStateFlow("")
+    val relationship = MutableStateFlow("")
 
     fun loadMembers(familyId: Int) {
         viewModelScope.launch {
@@ -40,8 +40,8 @@ class MemberViewModel @Inject constructor(
                 name.value = member.name
                 gender.value = member.gender
                 age.value = member.age.toString()
-                caste.value = member.caste
-                relationWithHead.value = member.relationWithHead
+                category.value = member.category
+                relationship.value = member.relationship
             }
         }
     }
@@ -50,8 +50,8 @@ class MemberViewModel @Inject constructor(
         name.value = ""
         gender.value = ""
         age.value = ""
-        caste.value = ""
-        relationWithHead.value = ""
+        category.value = ""
+        relationship.value = ""
     }
 
     fun saveMember(familyId: Int, existingId: Int?) {
@@ -62,8 +62,8 @@ class MemberViewModel @Inject constructor(
                 name = name.value,
                 gender = gender.value,
                 age = age.value.toIntOrNull() ?: 0,
-                caste = caste.value,
-                relationWithHead = relationWithHead.value
+                category = category.value,
+                relationship = relationship.value
             )
             if (existingId != null && existingId != -1) {
                 memberRepository.updateMember(member)

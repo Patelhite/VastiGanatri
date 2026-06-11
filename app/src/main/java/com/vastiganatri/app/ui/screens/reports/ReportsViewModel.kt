@@ -8,8 +8,8 @@ import android.graphics.pdf.PdfDocument
 import android.os.Environment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.vastiganatri.app.data.entity.MemberEntity
-import com.vastiganatri.app.data.entity.PlotWithFamilies
+import com.vastiganatri.app.data.local.entity.MemberEntity
+import com.vastiganatri.app.data.local.relations.PlotWithFamilies
 import com.vastiganatri.app.data.repository.FamilyRepository
 import com.vastiganatri.app.data.repository.MemberRepository
 import com.vastiganatri.app.data.repository.PlotRepository
@@ -200,7 +200,7 @@ class ReportsViewModel @Inject constructor(
 
                     val plot = plotWithFamilies.plot
                     canvas.drawText(
-                        "Plot: ${plot.plotNo} - ${plot.villageName}",
+                        "Plot: ${plot.lineNo} - Bldg ${plot.buildingNo}",
                         margin,
                         yPos,
                         headerPaint
@@ -320,8 +320,8 @@ class ReportsViewModel @Inject constructor(
                 val plotsSheet = workbook.createSheet("Plots")
                 rowIdx = 0
                 val plotHeaders = listOf(
-                    "Plot No", "Village Name", "Taluka", "District",
-                    "Ward No", "Surveyor Name", "Number of Families"
+                    "ID", "Line No", "Building No", "Census House No", "Floor Type",
+                    "Wall Type", "Roof Type", "Usage", "Condition", "Families"
                 )
                 val plotHeaderRow = plotsSheet.createRow(rowIdx++)
                 plotHeaders.forEachIndexed { index, header ->
@@ -333,13 +333,16 @@ class ReportsViewModel @Inject constructor(
                 for (plotWithFamilies in plots) {
                     val plot = plotWithFamilies.plot
                     val row = plotsSheet.createRow(rowIdx++)
-                    row.createCell(0).setCellValue(plot.plotNo.toDouble())
-                    row.createCell(1).setCellValue(plot.villageName)
-                    row.createCell(2).setCellValue(plot.taluka)
-                    row.createCell(3).setCellValue(plot.district)
-                    row.createCell(4).setCellValue(plot.wardNo.toDouble())
-                    row.createCell(5).setCellValue(plot.surveyorName)
-                    row.createCell(6).setCellValue(plotWithFamilies.families.size.toDouble())
+                    row.createCell(0).setCellValue(plot.id.toDouble())
+                    row.createCell(1).setCellValue(plot.lineNo)
+                    row.createCell(2).setCellValue(plot.buildingNo)
+                    row.createCell(3).setCellValue(plot.censusHouseNo)
+                    row.createCell(4).setCellValue(plot.floorType)
+                    row.createCell(5).setCellValue(plot.wallType)
+                    row.createCell(6).setCellValue(plot.roofType)
+                    row.createCell(7).setCellValue(plot.usage)
+                    row.createCell(8).setCellValue(plot.condition)
+                    row.createCell(9).setCellValue(plotWithFamilies.families.size.toDouble())
                 }
                 for (i in plotHeaders.indices) {
                     plotsSheet.setColumnWidth(i, 5000)
@@ -400,8 +403,8 @@ class ReportsViewModel @Inject constructor(
                     row.createCell(0).setCellValue(member.name)
                     row.createCell(1).setCellValue(member.gender)
                     row.createCell(2).setCellValue(member.age.toDouble())
-                    row.createCell(3).setCellValue(member.caste)
-                    row.createCell(4).setCellValue(member.relationWithHead)
+                    row.createCell(3).setCellValue(member.category)
+                    row.createCell(4).setCellValue(member.relationship)
                     row.createCell(5).setCellValue(member.familyId.toDouble())
                 }
                 for (i in memberHeaders.indices) {

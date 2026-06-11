@@ -52,7 +52,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.vastiganatri.app.R
-import com.vastiganatri.app.data.entity.FamilyEntity
+import com.vastiganatri.app.data.local.entity.FamilyEntity
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

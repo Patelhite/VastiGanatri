@@ -1,3 +1,129 @@
 <resources>
     <string name="app_name">Vasti Ganatri</string>
+
+    <!-- Login Screen -->
+    <string name="app_subtitle">Population Survey System</string>
+    <string name="login_title">Welcome Back</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="select_role">Select Role</string>
+    <string name="role_admin">Admin</string>
+    <string name="role_enumerator">Enumerator</string>
+    <string name="logging_in">Logging in…</string>
+    <string name="login">Login</string>
+    <string name="login_hint">Use admin/admin or enum/enum to login</string>
+    <string name="logout">Logout</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard">Dashboard</string>
+    <string name="statistics">Statistics</string>
+    <string name="total_plots">Total Plots</string>
+    <string name="total_families">Total Families</string>
+    <string name="total_population">Total Population</string>
+    <string name="male_count">Male</string>
+    <string name="female_count">Female</string>
+    <string name="transgender_count">Transgender</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="manage_plots">Manage Plots</string>
+    <string name="view_reports">View Reports</string>
+    <string name="sync_data">Sync Data</string>
+
+    <!-- Plot Screens -->
+    <string name="plots">Plots</string>
+    <string name="back">Back</string>
+    <string name="add_plot">Add Plot</string>
+    <string name="edit_plot">Edit Plot</string>
+    <string name="plot_detail">Plot Detail</string>
+    <string name="search_plots">Search plots…</string>
+    <string name="no_plots">No Plots Found</string>
+    <string name="add_plot_hint">Tap + to add a new plot</string>
+    <string name="delete_plot">Delete Plot</string>
+    <string name="delete_plot_confirmation">Are you sure you want to delete this plot? All families and members under it will also be deleted.</string>
+    <string name="line_no">Line No.</string>
+    <string name="building_no">Building No.</string>
+    <string name="census_house_no">Census House No.</string>
+    <string name="floor_type">Floor Type</string>
+    <string name="wall_type">Wall Type</string>
+    <string name="roof_type">Roof Type</string>
+    <string name="usage_type">Usage Type</string>
+    <string name="condition_type">Condition</string>
+    <string name="section_building_info">Building Information</string>
+    <string name="section_structure">Structure Details</string>
+    <string name="view_families">View Families</string>
+    <string name="no_families_yet">No families added yet</string>
+
+    <!-- Family Screens -->
+    <string name="families">Families</string>
+    <string name="add_family">Add Family</string>
+    <string name="edit_family">Edit Family</string>
+    <string name="delete_family">Delete Family</string>
+    <string name="delete_family_confirmation">Are you sure you want to delete the family of %1$s? All members will also be deleted.</string>
+    <string name="unnamed_family">Unnamed Family</string>
+    <string name="family_no_label">Family #%1$d</string>
+    <string name="persons_count">%1$d Persons</string>
+    <string name="no_families">No Families</string>
+    <string name="add_family_hint">Tap + to add a new family</string>
+    <string name="section_basic_info">Basic Information</string>
+    <string name="section_housing">Housing Details</string>
+    <string name="section_water_sanitation">Water &amp; Sanitation</string>
+    <string name="section_utilities">Utilities &amp; Kitchen</string>
+    <string name="section_assets">Assets &amp; Communication</string>
+    <string name="section_other">Other Details</string>
+    <string name="main_person_name">Main Person Name</string>
+    <string name="gender">Gender</string>
+    <string name="caste">Caste/Category</string>
+    <string name="person_count">Person Count</string>
+    <string name="couple_count">Couple Count</string>
+    <string name="ownership">Ownership</string>
+    <string name="number_of_rooms">Number of Rooms</string>
+    <string name="bho_no">BHO No.</string>
+    <string name="water_source">Water Source</string>
+    <string name="water_availability">Water Availability</string>
+    <string name="toilet">Toilet</string>
+    <string name="sewage_type">Sewage Type</string>
+    <string name="waste_disposal">Waste Disposal</string>
+    <string name="bathroom">Bathroom</string>
+    <string name="lighting">Lighting</string>
+    <string name="kitchen">Kitchen</string>
+    <string name="fuel">Fuel Type</string>
+    <string name="radio">Radio</string>
+    <string name="tv">Television</string>
+    <string name="internet">Internet</string>
+    <string name="computer">PC/Computer</string>
+    <string name="phone_type">Phone Type</string>
+    <string name="vehicle">Vehicle</string>
+    <string name="car">Car</string>
+    <string name="grains_used">Grains Used</string>
+
+    <!-- Member Screens -->
+    <string name="members">Members</string>
+    <string name="add_member">Add Member</string>
+    <string name="edit_member">Edit Member</string>
+    <string name="delete_member">Delete Member</string>
+    <string name="delete_member_confirmation">Are you sure you want to delete %1$s?</string>
+    <string name="unnamed_member">Unnamed Member</string>
+    <string name="member_name">Member Name</string>
+    <string name="age">Age</string>
+    <string name="relation_with_head">Relation with Head</string>
+    <string name="no_members">No Members</string>
+    <string name="add_member_hint">Tap + to add a new member</string>
+
+    <!-- Reports Screen -->
+    <string name="reports">Reports</string>
+    <string name="summary_statistics">Summary Statistics</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="export_data">Export Data</string>
+    <string name="exporting">Exporting…</string>
+    <string name="export_pdf">Export as PDF</string>
+    <string name="export_pdf_desc">Generate a formatted PDF report</string>
+    <string name="export_excel">Export as Excel</string>
+    <string name="export_excel_desc">Download data as Excel spreadsheet</string>
+
+    <!-- General -->
+    <string name="save">Save</string>
+    <string name="update">Update</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
 </resources>

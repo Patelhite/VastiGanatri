@@ -3,7 +3,7 @@ package com.vastiganatri.app.ui.screens.plot
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vastiganatri.app.data.local.entity.PlotEntity
-import com.vastiganatri.app.data.local.entity.PlotWithFamilies
+import com.vastiganatri.app.data.local.relations.PlotWithFamilies
 import com.vastiganatri.app.data.repository.FamilyRepository
 import com.vastiganatri.app.data.repository.PlotRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -62,10 +62,6 @@ class PlotViewModel @Inject constructor(
             }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
-
-    // Family count map for list display
-    val familyCountMap: StateFlow<Map<Int, Int>> = familyRepository.getFamilyCountByPlot()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
     // Form state fields
     val lineNo = MutableStateFlow("")

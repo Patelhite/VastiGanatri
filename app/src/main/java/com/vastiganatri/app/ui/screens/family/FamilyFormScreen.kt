@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
+
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -147,14 +147,14 @@ fun FamilyFormScreen(
                 value = if (personCount == 0) "" else personCount.toString(),
                 onValueChange = { viewModel.personCount.value = it.toIntOrNull() ?: 0 },
                 label = stringResource(R.string.person_count),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                keyboardType = KeyboardType.Number
             )
 
             AppTextField(
                 value = if (coupleCount == 0) "" else coupleCount.toString(),
                 onValueChange = { viewModel.coupleCount.value = it.toIntOrNull() ?: 0 },
                 label = stringResource(R.string.couple_count),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                keyboardType = KeyboardType.Number
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -173,7 +173,7 @@ fun FamilyFormScreen(
                 value = if (numberOfRooms == 0) "" else numberOfRooms.toString(),
                 onValueChange = { viewModel.numberOfRooms.value = it.toIntOrNull() ?: 0 },
                 label = stringResource(R.string.number_of_rooms),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                keyboardType = KeyboardType.Number
             )
 
             AppTextField(

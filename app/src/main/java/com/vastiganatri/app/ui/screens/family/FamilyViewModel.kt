@@ -2,8 +2,8 @@ package com.vastiganatri.app.ui.screens.family
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.vastiganatri.app.data.entity.FamilyEntity
-import com.vastiganatri.app.data.entity.FamilyWithMembers
+import com.vastiganatri.app.data.local.entity.FamilyEntity
+import com.vastiganatri.app.data.local.relations.FamilyWithMembers
 import com.vastiganatri.app.data.repository.FamilyRepository
 import com.vastiganatri.app.data.repository.MemberRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
